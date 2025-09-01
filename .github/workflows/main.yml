@@ -1,17 +1,14 @@
 name: CI
 
-on:
-  push:
-    branches:
-      - master
-
+on: push
 jobs:
   docs:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Install additional packages
-        run: sudo apt-get update -y && sudo apt-get install -y maven default-jdk && sudo pip install -U sphinx sphinx_rtd_theme 
+        run: sudo apt-get update -y && sudo apt-get install -y maven default-jdk
+          && sudo pip install -U sphinx sphinx_rtd_theme
       - name: Make documentation
         run: cd docs && make
       - name: Commit documentation changes
